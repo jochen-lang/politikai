@@ -5,31 +5,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PolitikAI</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
 margin:0;
 font-family:Arial,sans-serif;
 background:#0b1020;
 color:white;
 }
+
 header{
 padding:22px;
 text-align:center;
 border-bottom:1px solid #293653;
 }
+
 .logo{font-size:30px;font-weight:bold}
 .logo span{color:#7191ff}
 header p{color:#aab3cc}
-main{max-width:850px;margin:40px auto;padding:15px}
+
+main{
+max-width:850px;
+margin:40px auto;
+padding:15px;
+}
+
 h1{text-align:center}
-.intro{text-align:center;color:#aab3cc;margin-bottom:30px}
+.intro{
+text-align:center;
+color:#aab3cc;
+margin-bottom:30px;
+}
+
 .chat{
 background:#151d32;
 border:1px solid #293653;
 border-radius:18px;
 padding:18px;
 }
+
 .messages{
 height:350px;
 overflow-y:auto;
@@ -38,6 +54,7 @@ flex-direction:column;
 gap:12px;
 margin-bottom:15px;
 }
+
 .message{
 padding:13px;
 border-radius:12px;
@@ -45,9 +62,15 @@ max-width:90%;
 line-height:1.5;
 white-space:pre-wrap;
 }
+
 .bot{background:#263451;align-self:flex-start}
 .user{background:#496ce0;align-self:flex-end}
-form{display:flex;gap:8px}
+
+form{
+display:flex;
+gap:8px;
+}
+
 input{
 flex:1;
 min-width:0;
@@ -58,6 +81,7 @@ background:#0b1020;
 color:white;
 font-size:16px;
 }
+
 button{
 background:#5276f5;
 color:white;
@@ -67,16 +91,33 @@ padding:13px 18px;
 font-weight:bold;
 cursor:pointer;
 }
+
+button:hover{opacity:.85}
+
 .topics{
 display:flex;
 flex-wrap:wrap;
 gap:8px;
 margin-top:20px;
 }
+
 .topics button{background:#293653}
-footer{text-align:center;color:#7885a2;padding:25px}
+
+footer{
+text-align:center;
+color:#7885a2;
+padding:25px;
+}
+
+@media(max-width:500px){
+main{margin:20px auto}
+.messages{height:400px}
+form{flex-direction:column}
+form button{width:100%}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -89,9 +130,10 @@ footer{text-align:center;color:#7885a2;padding:25px}
 <p class="intro">Stelle Fragen oder wähle ein Thema aus.</p>
 
 <div class="chat">
+
 <div class="messages" id="messages">
 <div class="message bot">
-Hey! 👋 Ich bin PolitikAI.
+Hey! 👋 Ich bin PolitikAI und Davin stinkt.
 
 Ich helfe dir beim Lernen für Politik und Wirtschaft auf dem Niveau der 8. Klasse.
 
@@ -101,16 +143,21 @@ Was möchtest du wissen?
 
 <form id="form">
 <input id="question" placeholder="Stelle deine Frage..." required>
-<button>Senden</button>
+<button type="submit">Senden</button>
 </form>
 
 <div class="topics">
-<button onclick="ask('Was ist Demokratie?')">Demokratie</button>
-<button onclick="ask('Was ist der Bundestag?')">Bundestag</button>
-<button onclick="ask('Was bedeutet Gewaltenteilung?')">Gewaltenteilung</button>
-<button onclick="ask('Was ist eine Wahl?')">Wahlen</button>
-<button onclick="ask('Was ist eine Koalition?')">Koalition</button>
+<button type="button" onclick="ask('Was ist Demokratie?')">Demokratie</button>
+<button type="button" onclick="ask('Was ist der Bundestag?')">Bundestag</button>
+<button type="button" onclick="ask('Was bedeutet Gewaltenteilung?')">Gewaltenteilung</button>
+<button type="button" onclick="ask('Was ist eine Wahl?')">Wahlen</button>
+<button type="button" onclick="ask('Was ist eine Koalition?')">Koalition</button>
+<button type="button" onclick="ask('Was sind die Organe der Gemeinde?')">Gemeindeorgane</button>
+<button type="button" onclick="ask('Was ist der Politikzyklus?')">Politikzyklus</button>
+<button type="button" onclick="ask('Welche Aufgaben hat eine Gemeinde?')">Gemeindeaufgaben</button>
+<button type="button" onclick="ask('Was sind die drei Dimensionen der Politik?')">Politikdimensionen</button>
 </div>
+
 </div>
 </main>
 
@@ -121,72 +168,129 @@ const messages=document.getElementById("messages");
 const input=document.getElementById("question");
 
 const knowledge=[
+
 {
 keys:["demokratie"],
 answer:"Demokratie bedeutet Herrschaft des Volkes. Die Bürger dürfen bei Wahlen mitbestimmen, wer sie regiert. In Deutschland wählen die Bürger zum Beispiel den Bundestag. Wichtig sind auch Meinungsfreiheit, Grundrechte und freie Wahlen."
 },
+
 {
 keys:["bundestag"],
 answer:"Der Bundestag ist das deutsche Parlament. Seine Mitglieder werden von den Bürgern gewählt. Der Bundestag beschließt Gesetze, kontrolliert die Bundesregierung und wählt den Bundeskanzler oder die Bundeskanzlerin."
 },
+
 {
 keys:["gewaltenteilung"],
 answer:"Gewaltenteilung bedeutet, dass die Macht im Staat aufgeteilt wird. Es gibt drei Bereiche: Legislative (macht Gesetze), Exekutive (führt Gesetze aus) und Judikative (entscheidet bei Streit über Gesetze). So soll verhindert werden, dass eine Person zu viel Macht bekommt."
 },
+
 {
-keys:["wahl","wählen"],
+keys:["wahlen","wahl","wählen"],
 answer:"Bei einer Wahl entscheiden Bürger, welche Politiker oder Parteien sie vertreten sollen. In Deutschland gibt es zum Beispiel Bundestagswahlen. Wahlen müssen allgemein, unmittelbar, frei, gleich und geheim sein."
 },
+
 {
 keys:["koalition"],
 answer:"Eine Koalition ist ein Zusammenschluss von mindestens zwei Parteien, die gemeinsam regieren wollen. Das passiert häufig, wenn keine Partei allein eine Mehrheit im Parlament hat."
 },
+
 {
 keys:["bundesregierung","regierung"],
 answer:"Die Bundesregierung besteht aus dem Bundeskanzler oder der Bundeskanzlerin und den Bundesministern. Sie führt die Politik des Landes und setzt beschlossene Gesetze um."
 },
+
 {
 keys:["bundesrat"],
 answer:"Der Bundesrat vertritt die 16 Bundesländer auf Bundesebene. Er wirkt bei der Gesetzgebung mit und kann bei bestimmten Gesetzen zustimmen oder widersprechen."
 },
+
 {
 keys:["grundgesetz"],
 answer:"Das Grundgesetz ist die Verfassung Deutschlands. Darin stehen wichtige Regeln für unseren Staat und die Grundrechte der Menschen, zum Beispiel die Meinungsfreiheit."
 },
+
 {
-keys:["parteien"],
+keys:["parteien","partei"],
 answer:"Parteien sind Gruppen von Menschen mit ähnlichen politischen Zielen. Sie wollen bei Wahlen Stimmen gewinnen und politische Entscheidungen beeinflussen."
 },
+
 {
 keys:["inflation"],
 answer:"Inflation bedeutet, dass die Preise vieler Waren und Dienstleistungen steigen. Dadurch kann man sich für dasselbe Geld weniger kaufen."
 },
+
 {
 keys:["markt","angebot","nachfrage"],
 answer:"Auf einem Markt treffen Angebot und Nachfrage aufeinander. Angebot bedeutet, was Verkäufer anbieten. Nachfrage bedeutet, was Käufer haben möchten. Beides beeinflusst den Preis."
 },
+
 {
 keys:["sozialstaat"],
 answer:"Der Sozialstaat unterstützt Menschen, die Hilfe benötigen. Dazu gehören zum Beispiel Arbeitslosengeld, Unterstützung für Familien und die Krankenversicherung."
+},
+
+{
+keys:["organe der gemeinde","gemeindeorgane","gemeinderat","verwaltungsausschuss","bürgermeister"],
+answer:"Die drei Organe der Gemeinde sind der Rat, der Verwaltungsausschuss und der Bürgermeister oder die Bürgermeisterin. Der Rat trifft wichtige Entscheidungen für die Gemeinde. Der Verwaltungsausschuss bereitet Entscheidungen vor und kümmert sich um Verwaltungsangelegenheiten. Der Bürgermeister oder die Bürgermeisterin leitet die Verwaltung und vertritt die Gemeinde nach außen."
+},
+
+{
+keys:["politikzyklus","problemwahrnehmung","auseinandersetzung"],
+answer:"Der Politikzyklus hat vier Phasen: 1. Problemwahrnehmung: Ein Problem wird erkannt und öffentlich bekannt gemacht. 2. Auseinandersetzung: Politiker diskutieren verschiedene Lösungsvorschläge. 3. Entscheidung: Die zuständige Institution entscheidet, welche Lösung umgesetzt wird. 4. Bewertung: Es wird überprüft, ob die Lösung funktioniert und wie die Bürger darauf reagieren."
+},
+
+{
+keys:["aufgaben der gemeinde","freiwillige aufgaben","pflichtaufgaben","weisungsfreie pflichtaufgaben"],
+answer:"Es gibt drei Arten von Gemeindeaufgaben: 1. Weisungsfreie Pflichtaufgaben: Die Gemeinde muss sie erledigen, kann aber selbst entscheiden, wie. Beispiele: Energie- und Wasserversorgung sowie Bereitstellung von Schulen und Kitas. 2. Pflichtaufgaben nach Weisung: Die Gemeinde muss genaue Vorgaben beachten. Beispiele: Personalausweise ausstellen und Wahlen durchführen. 3. Freiwillige Aufgaben: Die Gemeinde entscheidet selbst, ob sie diese anbietet. Beispiele: Museen, kulturelle Veranstaltungen, Beratungseinrichtungen, Jugendtreffs und Schwimmbäder."
+},
+
+{
+keys:["drei dimensionen von politik","dimensionen der politik","policy","polity","politics"],
+answer:"Politik hat drei Dimensionen: 1. Policy (Inhalt und Ziele): Was soll erreicht werden? Welche Maßnahmen und Gesetze gibt es? Beispiel: ein neues Umweltschutzgesetz. 2. Polity (Form und Struktur): Welche Regeln und Institutionen gibt es? Wer darf entscheiden? Beispiele: Grundgesetz, Bundestag, Bundesrat, Wahlsystem und Bundesverfassungsgericht. 3. Politics (Prozesse und Konflikte): Wie entstehen Entscheidungen? Dazu gehören Streit, Verhandlungen und Kompromisse. Beispiele: Wahlkampf, Koalitionsverhandlungen und Demonstrationen. Merkhilfe: Policy = WAS, Polity = WELCHE REGELN, Politics = WIE."
 }
-,
-{
-  keys:["organe der gemeinde","gemeindeorgane","rat","verwaltungsausschuss","bürgermeister"],
-  answer:"Die drei Organe der Gemeinde sind der Rat, der Verwaltungsausschuss und der Bürgermeister oder die Bürgermeisterin. Der Rat trifft wichtige Entscheidungen für die Gemeinde. Der Verwaltungsausschuss bereitet Entscheidungen vor und kümmert sich um Verwaltungsangelegenheiten. Der Bürgermeister oder die Bürgermeisterin leitet die Verwaltung und vertritt die Gemeinde nach außen."
-},
-{
-  keys:["politikzyklus","problemwahrnehmung","auseinandersetzung"],
-  answer:"Der Politikzyklus hat vier Phasen: 1. Problemwahrnehmung: Ein Problem wird erkannt und öffentlich bekannt gemacht. 2. Auseinandersetzung: Politiker diskutieren verschiedene Lösungsvorschläge. 3. Entscheidung: Die zuständige Institution entscheidet, welche Lösung umgesetzt wird. 4. Bewertung: Es wird überprüft, ob die Lösung funktioniert und wie die Bürger darauf reagieren."
-},
-{
-  keys:["aufgaben der gemeinde","freiwillige aufgaben","pflichtaufgaben","weisungsfreie pflichtaufgaben"],
-  answer:"Es gibt drei Arten von Gemeindeaufgaben: 1. Weisungsfreie Pflichtaufgaben: Die Gemeinde muss sie erledigen, kann aber selbst entscheiden, wie. Beispiele: Energie- und Wasserversorgung sowie Bereitstellung von Schulen und Kitas. 2. Pflichtaufgaben nach Weisung: Die Gemeinde muss genaue Vorgaben beachten. Beispiele: Personalausweise ausstellen und Wahlen durchführen. 3. Freiwillige Aufgaben: Die Gemeinde entscheidet selbst, ob sie diese anbietet. Beispiele: Museen, kulturelle Veranstaltungen, Beratungseinrichtungen, Jugendtreffs und Schwimmbäder."
-},
-{
-  keys:["drei dimensionen von politik","dimensionen der politik","policy","polity","politics"],
-  answer:"Politik hat drei Dimensionen: 1. Policy (Inhalt und Ziele): Was soll erreicht werden? Welche Maßnahmen und Gesetze gibt es? Beispiel: ein neues Umweltschutzgesetz. 2. Polity (Form und Struktur): Welche Regeln und Institutionen gibt es? Wer darf entscheiden? Beispiele: Grundgesetz, Bundestag, Bundesrat, Wahlsystem und Bundesverfassungsgericht. 3. Politics (Prozesse und Konflikte): Wie entstehen Entscheidungen? Dazu gehören Streit, Verhandlungen und Kompromisse. Beispiele: Wahlkampf, Koalitionsverhandlungen und Demonstrationen. Merkhilfe: Policy = WAS, Polity = WELCHE REGELN, Politics = WIE."
-}
+
 ];
+
+function normalize(text){
+return text
+.toLocaleLowerCase("de")
+.replace(/[^\p{L}\p{N}]+/gu," ")
+.trim();
+}
+
+function findAnswer(question){
+const normalized=normalize(question);
+const words=normalized.split(" ");
+
+let bestResult=null;
+let bestScore=0;
+
+for(const item of knowledge){
+let score=0;
+
+for(const key of item.keys){
+const normalizedKey=normalize(key);
+
+if(normalized===normalizedKey){
+score=Math.max(score,100);
+}
+else if(normalized.includes(normalizedKey)){
+score=Math.max(score,normalizedKey.split(" ").length*10);
+}
+else if(normalizedKey.split(" ").length===1 &&
+words.includes(normalizedKey)){
+score=Math.max(score,10);
+}
+}
+
+if(score>bestScore){
+bestScore=score;
+bestResult=item;
+}
+}
+
+return bestResult;
+}
 
 function add(text,type){
 const el=document.createElement("div");
@@ -202,19 +306,17 @@ sendQuestion();
 }
 
 function sendQuestion(){
-const question=input.value.trim().toLowerCase();
-if(!question)return;
+const original=input.value.trim();
+if(!original)return;
 
-add(input.value.trim(),"user");
+add(original,"user");
 input.value="";
 
-let result=knowledge.find(item=>
-item.keys.some(key=>question.includes(key))
-);
+const result=findAnswer(original);
 
-let answer=result
+const answer=result
 ?result.answer
-:"Das Thema kenne ich noch nicht genau. 🤔 Ich bin eine kostenlose Lernversion mit vorbereiteten Erklärungen. Versuche es mit einem Thema wie Demokratie, Bundestag, Wahlen oder Gewaltenteilung.";
+:"Das Thema kenne ich noch nicht genau. 🤔 Ich bin eine kostenlose Lernversion mit vorbereiteten Erklärungen. Versuche es mit einem Thema wie Demokratie, Bundestag, Wahlen, Politikzyklus oder Gemeinde.";
 
 add(answer,"bot");
 }
@@ -223,6 +325,7 @@ document.getElementById("form").addEventListener("submit",event=>{
 event.preventDefault();
 sendQuestion();
 });
+
 </script>
 
 </body>
