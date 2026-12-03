@@ -1,0 +1,145 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+header {
+  padding: 28px 20px;
+  text-align: center;
+  border-bottom: 1px solid #252d45;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #6c8cff;
+}
+
+header p {
+  color: #aab3cc;
+  margin-top: 8px;
+}
+
+main {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 20px;
+}
+
+.welcome {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.welcome h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: #aab3cc;
+}
+
+.chat {
+  background: #151d32;
+  border: 1px solid #293653;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.messages {
+  min-height: 280px;
+  max-height: 450px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.message {
+  padding: 14px 16px;
+  border-radius: 14px;
+  line-height: 1.5;
+  max-width: 90%;
+  white-space: pre-wrap;
+}
+
+.bot {
+  background: #222d49;
+  align-self: flex-start;
+}
+
+.user {
+  background: #4266df;
+  align-self: flex-end;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #394765;
+  border-radius: 10px;
+  background: #0b1020;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  padding: 15px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #5276f5;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #6c8cff;
+}
+
+.hint {
+  color: #8e9bb8;
+  font-size: 12px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #7885a2;
+}
+
+@media (max-width: 500px) {
+  main {
+    margin: 30px auto;
+  }
+
+  .welcome h1 {
+    font-size: 25px;
+  }
+
+  form {
+    flex-direction: column;
+  }
+}
